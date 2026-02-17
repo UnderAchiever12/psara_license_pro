@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const faqs = [
   {
@@ -28,33 +29,35 @@ const faqs = [
   },
 ];
 
-const FAQSection = () => (
-  <section id="faq" className="py-20 lg:py-28 section-light">
-    <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
-      <div className="text-center mb-14">
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-          Frequently Asked Questions
-        </h2>
-      </div>
+const FAQSection = () => {
+  const { ref, visible } = useScrollReveal();
 
-      <Accordion type="single" collapsible className="space-y-3">
-        {faqs.map((faq, i) => (
-          <AccordionItem
-            key={i}
-            value={`faq-${i}`}
-            className="bg-card border border-border rounded-xl px-5"
-          >
-            <AccordionTrigger className="text-left font-semibold text-foreground hover:no-underline">
-              {faq.q}
-            </AccordionTrigger>
-            <AccordionContent className="text-muted-foreground leading-relaxed">
-              {faq.a}
-            </AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
-    </div>
-  </section>
-);
+  return (
+    <section id="faq" className="py-20 lg:py-24 section-light">
+      <div ref={ref} className={`container mx-auto max-w-3xl transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
+        <div className="section-heading">
+          <h2 className="text-foreground">Frequently Asked Questions</h2>
+        </div>
+
+        <Accordion type="single" collapsible className="space-y-3">
+          {faqs.map((faq, i) => (
+            <AccordionItem
+              key={i}
+              value={`faq-${i}`}
+              className="bg-card border border-border rounded-2xl px-6 data-[state=open]:shadow-sm transition-shadow"
+            >
+              <AccordionTrigger className="text-left font-display font-semibold text-foreground hover:no-underline text-[15px] py-5">
+                {faq.q}
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground leading-relaxed text-[15px] pb-5">
+                {faq.a}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div>
+    </section>
+  );
+};
 
 export default FAQSection;

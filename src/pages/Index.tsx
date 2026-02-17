@@ -8,6 +8,7 @@ import WhyChooseUsSection from "@/components/WhyChooseUsSection";
 import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const Index = () => (
   <>
@@ -23,6 +24,7 @@ const Index = () => (
       <ContactSection />
     </main>
     <Footer />
+    <WhatsAppButton />
   </>
 );
 
