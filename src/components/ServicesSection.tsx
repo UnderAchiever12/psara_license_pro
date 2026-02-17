@@ -1,5 +1,6 @@
-import { Shield, RefreshCw } from "lucide-react";
+import { Shield, RefreshCw, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const services = [
   {
@@ -18,41 +19,47 @@ const services = [
   },
 ];
 
-const ServicesSection = () => (
-  <section id="services" className="py-20 lg:py-28 bg-background">
-    <div className="container mx-auto px-4 lg:px-8">
-      <div className="text-center mb-14">
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-          Our PSARA Services
-        </h2>
-        <p className="text-muted-foreground max-w-xl mx-auto">
-          Comprehensive solutions for all your PSARA licensing needs.
-        </p>
-      </div>
+const ServicesSection = () => {
+  const { ref, visible } = useScrollReveal();
 
-      <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-        {services.map((s) => (
-          <div
-            key={s.title}
-            className="bg-card rounded-2xl p-8 card-shadow hover:card-shadow-hover transition-shadow duration-300 border border-border"
-          >
-            <div className="w-14 h-14 rounded-xl bg-green-light flex items-center justify-center mb-6">
-              <s.icon size={28} className="text-primary" />
+  return (
+    <section id="services" className="py-20 lg:py-24 bg-background">
+      <div ref={ref} className={`container mx-auto transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
+        <div className="section-heading">
+          <h2 className="text-foreground">Our PSARA Services</h2>
+          <p>Comprehensive solutions for all your PSARA licensing needs.</p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {services.map((s, i) => (
+            <div
+              key={s.title}
+              className={`card-elevated p-8 lg:p-10 flex flex-col transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+              style={{ transitionDelay: `${(i + 1) * 150}ms` }}
+            >
+              <div className="w-14 h-14 rounded-2xl bg-green-light flex items-center justify-center mb-6">
+                <s.icon size={26} className="text-primary" />
+              </div>
+              <h3 className="font-display text-xl lg:text-2xl font-bold text-foreground mb-3">
+                {s.title}
+              </h3>
+              <p className="text-muted-foreground mb-8 leading-relaxed flex-1">{s.description}</p>
+              <div className="flex items-center gap-4">
+                <a href="#contact">
+                  <Button>
+                    {s.cta}
+                  </Button>
+                </a>
+                <a href="#contact" className="text-primary text-sm font-semibold hover:underline underline-offset-4 inline-flex items-center gap-1 transition-all">
+                  Learn more <ArrowRight size={14} />
+                </a>
+              </div>
             </div>
-            <h3 className="font-display text-2xl font-bold text-foreground mb-3">
-              {s.title}
-            </h3>
-            <p className="text-muted-foreground mb-6 leading-relaxed">{s.description}</p>
-            <a href="#contact">
-              <Button className="bg-primary hover:bg-green-hover text-primary-foreground">
-                {s.cta}
-              </Button>
-            </a>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default ServicesSection;

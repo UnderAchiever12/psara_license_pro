@@ -1,85 +1,71 @@
+import { FileCheck } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const agencyDocs = [
-  "PAN Card of the Agency",
-  "GST Registration (if applicable)",
-  "Office Address Proof (Rent Agreement / Ownership Deed)",
-  "Incorporation Documents (Certificate of Incorporation, MOA, AOA)",
+  { title: "PAN Card of the Agency", desc: "Valid PAN card issued in the name of the agency. Self-attested copy required." },
+  { title: "GST Registration (if applicable)", desc: "GST certificate if the agency's turnover exceeds the threshold limit." },
+  { title: "Office Address Proof", desc: "Rent agreement, ownership deed, or utility bill for the registered office address." },
+  { title: "Incorporation Documents", desc: "Certificate of Incorporation, MOA, AOA, or Partnership Deed as applicable." },
 ];
 
 const personalDocs = [
-  "Aadhaar Card",
-  "PAN Card",
-  "Passport Size Photograph",
-  "Address Proof (Utility Bill / Bank Statement)",
+  { title: "Aadhaar Card", desc: "Valid Aadhaar card of all directors/partners. Self-attested copy required." },
+  { title: "PAN Card", desc: "Individual PAN card of each director/partner for identity verification." },
+  { title: "Passport Size Photograph", desc: "Recent passport-size photographs with white background." },
+  { title: "Address Proof", desc: "Utility bill, bank statement, or voter ID for residential address verification." },
 ];
 
-const DocumentsSection = () => (
-  <section id="documents" className="py-20 lg:py-28 bg-background">
-    <div className="container mx-auto px-4 lg:px-8 max-w-5xl">
-      <div className="text-center mb-14">
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-          Documents Required
-        </h2>
-        <p className="text-muted-foreground max-w-xl mx-auto">
-          Keep these documents ready for a smooth application process.
-        </p>
-      </div>
+const DocumentsSection = () => {
+  const { ref, visible } = useScrollReveal();
 
-      <div className="grid md:grid-cols-2 gap-8">
-        {/* Agency Documents */}
-        <div>
-          <h3 className="font-display text-xl font-bold text-foreground mb-4">
-            Agency Documents
-          </h3>
-          <Accordion type="single" collapsible className="space-y-2">
-            {agencyDocs.map((doc, i) => (
-              <AccordionItem
-                key={i}
-                value={`agency-${i}`}
-                className="bg-card border border-border rounded-xl px-4"
-              >
-                <AccordionTrigger className="text-sm font-medium text-foreground hover:no-underline">
-                  {doc}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-sm">
-                  Ensure the document is valid and up-to-date. Self-attested copies are typically required.
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+  return (
+    <section id="documents" className="py-20 lg:py-24 bg-background">
+      <div ref={ref} className={`container mx-auto max-w-5xl transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
+        <div className="section-heading">
+          <h2 className="text-foreground">Documents Required</h2>
+          <p>Keep these documents ready for a smooth application process.</p>
         </div>
 
-        {/* Director/Partner Documents */}
-        <div>
-          <h3 className="font-display text-xl font-bold text-foreground mb-4">
-            Director / Partner Documents
-          </h3>
-          <Accordion type="single" collapsible className="space-y-2">
-            {personalDocs.map((doc, i) => (
-              <AccordionItem
-                key={i}
-                value={`personal-${i}`}
-                className="bg-card border border-border rounded-xl px-4"
-              >
-                <AccordionTrigger className="text-sm font-medium text-foreground hover:no-underline">
-                  {doc}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-sm">
-                  Original document for verification and a self-attested photocopy for submission.
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+          {[
+            { title: "Agency Documents", docs: agencyDocs },
+            { title: "Director / Partner Documents", docs: personalDocs },
+          ].map((group) => (
+            <div key={group.title}>
+              <div className="flex items-center gap-2 mb-5">
+                <FileCheck size={20} className="text-primary" />
+                <h3 className="font-display text-lg font-bold text-foreground">
+                  {group.title}
+                </h3>
+              </div>
+              <Accordion type="single" collapsible className="space-y-2.5">
+                {group.docs.map((doc, i) => (
+                  <AccordionItem
+                    key={i}
+                    value={`${group.title}-${i}`}
+                    className="bg-card border border-border rounded-2xl px-5 data-[state=open]:shadow-sm transition-shadow"
+                  >
+                    <AccordionTrigger className="text-[15px] font-medium text-foreground hover:no-underline py-4">
+                      {doc.title}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground text-sm pb-4 leading-relaxed">
+                      {doc.desc}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+          ))}
         </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default DocumentsSection;

@@ -1,53 +1,58 @@
 import { Award, FileText, Handshake, ShieldCheck } from "lucide-react";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const features = [
   {
     icon: Award,
     title: "Expert PSARA Consultants",
-    desc: "Our team has years of experience navigating PSARA regulations across all Indian states.",
+    desc: "Years of experience navigating PSARA regulations across all Indian states.",
   },
   {
     icon: FileText,
-    title: "Complete Documentation Support",
-    desc: "We handle every document — from drafting to attestation — so you don't miss a single requirement.",
+    title: "Complete Documentation",
+    desc: "We handle every document — from drafting to attestation — so nothing is missed.",
   },
   {
     icon: Handshake,
-    title: "Direct Coordination with Authorities",
-    desc: "We liaise directly with government departments for faster processing and fewer delays.",
+    title: "Authority Coordination",
+    desc: "Direct liaison with government departments for faster processing and fewer delays.",
   },
   {
     icon: ShieldCheck,
-    title: "Post-License Compliance Support",
-    desc: "Ongoing support for renewals, compliance audits, and regulatory changes after your license is issued.",
+    title: "Post-License Support",
+    desc: "Ongoing support for renewals, compliance audits, and regulatory changes.",
   },
 ];
 
-const WhyChooseUsSection = () => (
-  <section className="py-20 lg:py-28 bg-background">
-    <div className="container mx-auto px-4 lg:px-8 max-w-5xl">
-      <div className="text-center mb-14">
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-          Why Choose Us
-        </h2>
-      </div>
+const WhyChooseUsSection = () => {
+  const { ref, visible } = useScrollReveal();
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {features.map((f) => (
-          <div
-            key={f.title}
-            className="bg-card rounded-2xl p-6 card-shadow hover:card-shadow-hover transition-shadow duration-300 border border-border text-center"
-          >
-            <div className="w-14 h-14 mx-auto rounded-xl bg-green-light flex items-center justify-center mb-5">
-              <f.icon size={26} className="text-primary" />
+  return (
+    <section className="py-20 lg:py-24 bg-background">
+      <div ref={ref} className={`container mx-auto max-w-5xl transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
+        <div className="section-heading">
+          <h2 className="text-foreground">Why Choose Us</h2>
+          <p>Trusted by businesses across India for PSARA compliance.</p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {features.map((f, i) => (
+            <div
+              key={f.title}
+              className={`card-elevated p-6 lg:p-8 text-center transition-all duration-600 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+              style={{ transitionDelay: `${(i + 1) * 100}ms` }}
+            >
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-green-light flex items-center justify-center mb-5">
+                <f.icon size={24} className="text-primary" />
+              </div>
+              <h4 className="font-display text-base font-bold text-foreground mb-2">{f.title}</h4>
+              <p className="text-muted-foreground text-sm leading-relaxed">{f.desc}</p>
             </div>
-            <h4 className="font-display text-lg font-bold text-foreground mb-2">{f.title}</h4>
-            <p className="text-muted-foreground text-sm leading-relaxed">{f.desc}</p>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default WhyChooseUsSection;
