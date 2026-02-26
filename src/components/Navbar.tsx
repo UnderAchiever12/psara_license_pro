@@ -53,9 +53,9 @@ const Navbar = () => {
 
         {/* CTA */}
         <div className="hidden lg:flex items-center gap-4">
-          <a href="tel:+919876543210" className="flex items-center gap-2 text-[hsl(var(--text-on-dark-muted))] hover:text-primary text-sm transition-colors duration-200">
+          <a href="tel:+919558350004" className="flex items-center gap-2 text-[hsl(var(--text-on-dark-muted))] hover:text-primary text-sm transition-colors duration-200">
             <Phone size={15} />
-            <span className="font-medium">+91 98765 43210</span>
+            <span className="font-medium">+91 95583 50004</span>
           </a>
           <a href="#contact">
             <Button size="sm">
