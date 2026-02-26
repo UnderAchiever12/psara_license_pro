@@ -11,7 +11,7 @@ const Footer = () => (
               <span className="text-primary-foreground font-display font-bold text-sm">IC</span>
             </div>
             <span className="text-[hsl(var(--text-on-dark))] font-display text-lg font-bold">
-              PSARA<span className="text-primary">Hub</span>
+              Indrani<span className="text-primary"> Consulting</span>
             </span>
           </div>
           <p className="text-on-dark-muted text-sm leading-relaxed max-w-xs">
