@@ -61,12 +61,12 @@ const ContactSection = () => {
               </div>
               <h4 className="font-display font-semibold text-foreground mb-1">WhatsApp Us</h4>
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/919558350004"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground text-sm hover:text-primary transition-colors"
               >
-                +91 98765 43210
+                +91 95583 50004
               </a>
             </div>
             <div className="flex items-center gap-2 text-muted-foreground text-sm px-1 pt-2">

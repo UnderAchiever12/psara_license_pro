@@ -36,7 +36,7 @@ const HeroSection = () => (
             <ArrowRight size={18} />
           </Button>
         </a>
-        <a href="tel:+919876543210">
+        <a href="tel:+919558350004">
           <Button size="lg" variant="outline-light" className="w-full sm:w-auto text-base px-8">
             <Phone size={18} />
             Call Now

@@ -64,7 +64,7 @@ const Footer = () => (
       </div>
 
       <div className="border-t border-[hsl(var(--navy-lighter)/0.5)] pt-8 text-center text-xs text-on-dark-muted space-y-1.5">
-        <p>© {new Date().getFullYear()} PSARAHub. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Indrani Consulting Services. All rights reserved.</p>
         <p className="max-w-lg mx-auto leading-relaxed">
           Disclaimer: We provide consultancy services. Final approval depends on the respective state authority.
         </p>
