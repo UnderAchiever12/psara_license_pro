@@ -51,8 +51,8 @@ const ContactSection = () => {
                 <Phone size={20} className="text-primary" />
               </div>
               <h4 className="font-display font-semibold text-foreground mb-1">Call Us</h4>
-              <a href="tel:+919876543210" className="text-muted-foreground text-sm hover:text-primary transition-colors">
-                +91 98765 43210
+              <a href="tel:+919558350004" className="text-muted-foreground text-sm hover:text-primary transition-colors">
+                +91 95583 50004
               </a>
             </div>
             <div className="card-elevated p-6 group cursor-pointer">
