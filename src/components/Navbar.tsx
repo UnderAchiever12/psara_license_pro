@@ -29,10 +29,13 @@ const Navbar = () => {
     >
       <div className="container mx-auto flex items-center justify-between">
         {/* Logo */}
-        <a href="#home" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+        {/* <a href="#home" className="flex items-center gap-2.5 group"> */}
+          {/* <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
             <span className="text-primary-foreground font-display font-bold text-base">IC</span>
-          </div>
+          </div> */}
+          <a href="#home" className="flex items-center gap-2.5 group">
+  <img src="/psara_img.png" alt="Indrani Consulting Services Logo"
+    className="h-14 w-auto object-contain"/>
           <span className="text-[hsl(var(--text-on-dark))] font-display text-lg font-bold tracking-tight">
             Indrani<span className="text-primary"> Consulting</span>
           </span>

@@ -7,9 +7,11 @@ const Footer = () => (
         {/* About */}
         <div>
           <div className="flex items-center gap-2.5 mb-5">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+            {/* <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
               <span className="text-primary-foreground font-display font-bold text-sm">IC</span>
-            </div>
+            </div> */}
+              <img src="/psara_img.png" alt="Indrani Consulting Services Logo"
+    className="h-14 w-auto object-contain"/>
             <span className="text-[hsl(var(--text-on-dark))] font-display text-lg font-bold">
               Indrani<span className="text-primary"> Consulting</span>
             </span>
@@ -52,7 +54,7 @@ const Footer = () => (
             <li>
               <a href="mailto:info@indraniconsulting.com" className="flex items-center gap-3 hover:text-primary transition-colors">
                 <Mail size={15} className="text-primary" />
-                info@indraniconsulting.com
+                meetrajsinh.y.jadeja@gmail.com
               </a>
             </li>
             <li className="flex items-start gap-3">

@@ -21,6 +21,12 @@ const newLicenseDocs = [
 const renewalDocs = [
   "Existing PSARA License (original copy)",
   "Renewal Application Form duly filled and signed",
+  "Guard Photo",
+  "Guard details",
+  "PF Number",
+  "Aadhar card",
+  "Income tax",
+  "ISPS Certificate",
   "Updated list of security guards with training details",
   "Updated police verification reports",
   "Proof of compliance with previous license conditions",
