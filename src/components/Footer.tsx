@@ -15,7 +15,7 @@ const Footer = () => (
             </span>
           </div>
           <p className="text-on-dark-muted text-sm leading-relaxed max-w-xs">
-            India's trusted PSARA License consultancy — helping private security agencies get licensed and stay compliant.
+            India's trusted PSARA License consultancy by Indrani Consulting Services — helping private security agencies get licensed and stay compliant.
           </p>
         </div>
 
