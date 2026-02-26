@@ -44,9 +44,9 @@ const Footer = () => (
           <h4 className="text-[hsl(var(--text-on-dark))] font-display font-semibold mb-5 text-sm uppercase tracking-wider">Contact</h4>
           <ul className="space-y-4 text-sm text-on-dark-muted">
             <li>
-              <a href="tel:+919876543210" className="flex items-center gap-3 hover:text-primary transition-colors">
+              <a href="tel:+919558350004" className="flex items-center gap-3 hover:text-primary transition-colors">
                 <Phone size={15} className="text-primary" />
-                +91 98765 43210
+                +91 95583 50004
               </a>
             </li>
             <li>
