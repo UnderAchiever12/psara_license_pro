@@ -34,7 +34,7 @@ const Navbar = () => {
             <span className="text-primary-foreground font-display font-bold text-base">P</span>
           </div>
           <span className="text-[hsl(var(--text-on-dark))] font-display text-lg font-bold tracking-tight">
-            PSARA<span className="text-primary">Hub</span>
+            Indrani<span className="text-primary"> Consulting</span>
           </span>
         </a>
 
