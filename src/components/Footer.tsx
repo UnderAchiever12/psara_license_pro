@@ -8,14 +8,14 @@ const Footer = () => (
         <div>
           <div className="flex items-center gap-2.5 mb-5">
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-display font-bold text-sm">P</span>
+              <span className="text-primary-foreground font-display font-bold text-sm">IC</span>
             </div>
             <span className="text-[hsl(var(--text-on-dark))] font-display text-lg font-bold">
-              PSARA<span className="text-primary">Hub</span>
+              Indrani<span className="text-primary"> Consulting</span>
             </span>
           </div>
           <p className="text-on-dark-muted text-sm leading-relaxed max-w-xs">
-            India's trusted PSARA License consultancy — helping private security agencies get licensed and stay compliant.
+            India's trusted PSARA License consultancy by Indrani Consulting Services — helping private security agencies get licensed and stay compliant.
           </p>
         </div>
 
@@ -44,15 +44,15 @@ const Footer = () => (
           <h4 className="text-[hsl(var(--text-on-dark))] font-display font-semibold mb-5 text-sm uppercase tracking-wider">Contact</h4>
           <ul className="space-y-4 text-sm text-on-dark-muted">
             <li>
-              <a href="tel:+919876543210" className="flex items-center gap-3 hover:text-primary transition-colors">
+              <a href="tel:+919558350004" className="flex items-center gap-3 hover:text-primary transition-colors">
                 <Phone size={15} className="text-primary" />
-                +91 98765 43210
+                +91 95583 50004
               </a>
             </li>
             <li>
-              <a href="mailto:info@psarahub.com" className="flex items-center gap-3 hover:text-primary transition-colors">
+              <a href="mailto:info@indraniconsulting.com" className="flex items-center gap-3 hover:text-primary transition-colors">
                 <Mail size={15} className="text-primary" />
-                info@psarahub.com
+                info@indraniconsulting.com
               </a>
             </li>
             <li className="flex items-start gap-3">
@@ -64,7 +64,7 @@ const Footer = () => (
       </div>
 
       <div className="border-t border-[hsl(var(--navy-lighter)/0.5)] pt-8 text-center text-xs text-on-dark-muted space-y-1.5">
-        <p>© {new Date().getFullYear()} PSARAHub. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Indrani Consulting Services. All rights reserved.</p>
         <p className="max-w-lg mx-auto leading-relaxed">
           Disclaimer: We provide consultancy services. Final approval depends on the respective state authority.
         </p>

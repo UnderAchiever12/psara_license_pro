@@ -31,10 +31,10 @@ const Navbar = () => {
         {/* Logo */}
         <a href="#home" className="flex items-center gap-2.5 group">
           <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
-            <span className="text-primary-foreground font-display font-bold text-base">P</span>
+            <span className="text-primary-foreground font-display font-bold text-base">IC</span>
           </div>
           <span className="text-[hsl(var(--text-on-dark))] font-display text-lg font-bold tracking-tight">
-            PSARA<span className="text-primary">Hub</span>
+            Indrani<span className="text-primary"> Consulting</span>
           </span>
         </a>
 
@@ -53,9 +53,9 @@ const Navbar = () => {
 
         {/* CTA */}
         <div className="hidden lg:flex items-center gap-4">
-          <a href="tel:+919876543210" className="flex items-center gap-2 text-[hsl(var(--text-on-dark-muted))] hover:text-primary text-sm transition-colors duration-200">
+          <a href="tel:+919558350004" className="flex items-center gap-2 text-[hsl(var(--text-on-dark-muted))] hover:text-primary text-sm transition-colors duration-200">
             <Phone size={15} />
-            <span className="font-medium">+91 98765 43210</span>
+            <span className="font-medium">+91 95583 50004</span>
           </a>
           <a href="#contact">
             <Button size="sm">
