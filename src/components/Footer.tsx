@@ -50,9 +50,9 @@ const Footer = () => (
               </a>
             </li>
             <li>
-              <a href="mailto:info@psarahub.com" className="flex items-center gap-3 hover:text-primary transition-colors">
+              <a href="mailto:info@indraniconsulting.com" className="flex items-center gap-3 hover:text-primary transition-colors">
                 <Mail size={15} className="text-primary" />
-                info@psarahub.com
+                info@indraniconsulting.com
               </a>
             </li>
             <li className="flex items-start gap-3">
