@@ -1,6 +1,37 @@
-import { Shield, RefreshCw, ArrowRight } from "lucide-react";
+import { Shield, RefreshCw, ArrowRight, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+
+const newLicenseDocs = [
+  "Application form (Form-I) duly filled and signed",
+  "Certificate of Incorporation / Partnership Deed / Proprietorship Proof",
+  "PAN Card of the company/firm",
+  "GST Registration Certificate (if applicable)",
+  "Office Address Proof (Rent Agreement / Ownership Document)",
+  "Identity Proof of all Directors/Partners (Aadhaar, PAN, Passport)",
+  "Passport-size photographs of Directors/Partners",
+  "Police Verification Report of Directors/Partners",
+  "Character Certificate of Directors/Partners",
+  "Training Certificate of Security Guards (if applicable)",
+  "NOC from the local police station",
+  "Affidavit on ₹100 stamp paper",
+  "Board Resolution authorizing the signatory",
+];
+
+const renewalDocs = [
+  "Existing PSARA License (original copy)",
+  "Renewal Application Form duly filled and signed",
+  "Updated list of security guards with training details",
+  "Updated police verification reports",
+  "Proof of compliance with previous license conditions",
+  "Latest audited financial statements",
+  "GST returns filed during the license period",
+  "Office Address Proof (current)",
+  "Updated Identity Proof of all Directors/Partners",
+  "No-objection Certificate from local police",
+  "Affidavit on ₹100 stamp paper for renewal",
+  "Details of any changes in Directors/Partners since last license",
+];
 
 const services = [
   {
@@ -9,6 +40,8 @@ const services = [
     description:
       "Full support for obtaining state or multi-state PSARA license including documentation, liaison, and compliance assistance.",
     cta: "Apply for New License",
+    docsHeading: "Documents Required for New PSARA License",
+    docs: newLicenseDocs,
   },
   {
     icon: RefreshCw,
@@ -16,6 +49,8 @@ const services = [
     description:
       "Hassle-free renewal before license expiry to ensure uninterrupted business operations.",
     cta: "Renew Now",
+    docsHeading: "Documents Required for Renewal of PSARA License",
+    docs: renewalDocs,
   },
 ];
 
@@ -43,7 +78,23 @@ const ServicesSection = () => {
               <h3 className="font-display text-xl lg:text-2xl font-bold text-foreground mb-3">
                 {s.title}
               </h3>
-              <p className="text-muted-foreground mb-8 leading-relaxed flex-1">{s.description}</p>
+              <p className="text-muted-foreground mb-6 leading-relaxed">{s.description}</p>
+
+              {/* Documents Required */}
+              <div className="mb-8 flex-1">
+                <h4 className="font-display font-semibold text-foreground text-sm uppercase tracking-wider mb-4 pb-2 border-b border-border">
+                  {s.docsHeading}
+                </h4>
+                <ul className="space-y-2.5">
+                  {s.docs.map((doc) => (
+                    <li key={doc} className="flex items-start gap-2.5 text-muted-foreground text-sm leading-relaxed">
+                      <CheckCircle size={15} className="text-primary mt-0.5 flex-shrink-0" />
+                      <span>{doc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
               <div className="flex items-center gap-4">
                 <a href="#contact">
                   <Button>
